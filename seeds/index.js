@@ -20,9 +20,18 @@ const seedDB = async () => {
             author: '6b16a0cbd8012a3838245e04',
             location:  `${cities[random1000].city}, ${cities[random1000].state}`,
             title: `${sample(descriptors)} ${sample(places)}`,
-            image: `https://picsum.photos/400?random=${Math.random()}`,
             description: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ab eveniet blanditiis reiciendis assumenda dolor minima. Perspiciatis officiis ut molestias omnis eius. Tempore atque cum molestias dolorem voluptatibus iste perferendis expedita!',
-            price: price
+            price: price,
+            images: [
+                {
+                    url: 'https://res.cloudinary.com/as9iwu4n/image/upload/v1797251267/YelpCamp/mzg5jqi7ao9bqonbvuvc.jpg',
+                    filename: 'YelpCamp/mzg5jqi7ao9bqonbvuvc'
+                },
+                {
+                    url: 'https://res.cloudinary.com/as9iwu4n/image/upload/v1797251266/YelpCamp/tztna1zt7syribve1vtj.jpg',
+                    filename: 'YelpCamp/tztna1zt7syribve1vtj'
+                }
+            ]
         })
         await camp.save();
     }

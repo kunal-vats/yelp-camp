@@ -3,26 +3,26 @@
 <div>
     <a href="/campgrounds/new">Add Campground</a>
 </div>
-<% for (let campground of campgrounds) { %>
-    <div class="card mb-3">
-        <div class="row g-0">
-            <div class="col-md-4">
-                <% if(campground.images.length) { %>
-                <img src="<%= campground.images[0].url %>" alt="<%= campground.title %>" class="img-fluid rounded-start">
-                <% } else { %>
-                <img src="https://res.cloudinary.com/douqbebwk/image/upload/v1600103881/YelpCamp/lz8jjv2gyynjil7lswf4.png" alt="<%= campground.title %>" class="img-fluid rounded-start">
-                <% } %>
-            </div>
-            <div class="col-md-8">
-                <div class="card-body">
-                    <h5 class="card-title"><%= campground.title %></h5>
-                    <p class="card-text"><%= campground.description %></p>
-                    <p class="card-text">
-                        <small class="text-body-secondary"><%= campground.location %></small>
-                    </p>
-                    <a href="/campgrounds/<%= campground._id %>" class="btn btn-primary">View <%= campground.title %></a>
-                </div>
+<% for(let campground of campgrounds) { %>
+<div class="card mb-3 overflow-hidden">
+    <div class="row g-0">
+        <div class="col-md-4">
+            <% if(campground.images.length) { %>
+            <img src="<%= campground.images[0].url %>" alt="<%= campground.title %>" class="img-fluid w-100 h-100 object-fit-cover">
+            <% } else { %>
+            <img src="https://res.cloudinary.com/as9iwu4n/image/upload/v1797251266/YelpCamp/tztna1zt7syribve1vtj.jpg" alt="<%= campground.title %>" class="img-fluid w-100 h-100 object-fit-cover">
+            <% } %>
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title"><%= campground.title %></h5>
+                <p class="card-text"><%= campground.description %></p>
+                <p class="card-text">
+                    <small class="text-body-secondary"><%= campground.location %></small>
+                </p>
+                <a href="/campgrounds/<%= campground._id %>" class="btn btn-primary">View <%= campground.title %></a>
             </div>
         </div>
     </div>
+</div>
 <% } %>
