@@ -22,6 +22,13 @@ const seedDB = async () => {
             title: `${sample(descriptors)} ${sample(places)}`,
             description: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ab eveniet blanditiis reiciendis assumenda dolor minima. Perspiciatis officiis ut molestias omnis eius. Tempore atque cum molestias dolorem voluptatibus iste perferendis expedita!',
             price: price,
+            geometry: {
+                type: 'Point',
+                coordinates: [
+                    cities[random1000].longitude,
+                    cities[random1000].latitude
+                ]
+            },
             images: [
                 {
                     url: 'https://res.cloudinary.com/as9iwu4n/image/upload/v1797251267/YelpCamp/mzg5jqi7ao9bqonbvuvc.jpg',
